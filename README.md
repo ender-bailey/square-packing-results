@@ -4,11 +4,11 @@
 
 | Result | Before (26 December 2026) | What it is |
 | --- | --- | --- |
-| `s(42) >= 6.94` | 6.90, [Yubin Kim](https://github.com/jlevy/squares/issues/1373) | Computer search over 3,611 cases, by two programs |
+| `s(42) >= 6.95` | 6.90, [Yubin Kim](https://github.com/jlevy/squares/issues/1373) | Computer search over 3,611 cases, by two programs |
 | `s(41) >= 6.90` | 6.85, [Yubin Kim](https://github.com/jlevy/squares/issues/1373) | Computer search over 37,526 cases, by two programs |
 | `s(72) <= 8.999562863581` | 9, the plain grid | A packing with exact rational coordinates |
 
-**No case is solved.** Below the best known packings, a gap remains for 42 (6.94 to 7) and 41 (6.90 to about 6.92670).
+**No case is solved.** Below the best known packings, a gap remains for 42 (6.95 to 7) and 41 (6.90 to about 6.92670).
 Nobody outside the project that made these results has reviewed them.
 
 Credit: Ender Bailey using Claude Opus 5.6. The work they build on is listed at the end.
@@ -34,6 +34,18 @@ contains one. Each packed square owns the mark nearest its centre, so with 42 sq
 41 exactly four. That gives 3,611 and 37,526 cases up to reflection. In each case a search shows that the squares cannot all
 be placed.
 
+At side 6.95, for 42 squares:
+
+| Program | Arithmetic | Cases closed | Work |
+| --- | --- | --- | --- |
+| First, [`look42.cc`](check43/look42.cc) (C++) | Integers, rounded outwards | 3,611 of 3,611 | 334,505 steps, 10.6 CPU-hours |
+| Second, [`finer_marks.py`](scripts/finer_marks.py) (Python with Numba) | Floating point with a safety margin | 3,611 of 3,611 | 202,476 steps, 20.9 CPU-hours |
+
+`look42.cc` is `check43.cc` with another choice of splits: it tries up to 20 and takes the one whose two halves shrink most. The rules that remove
+placements are the same. The file also holds a rule for side 7, which is switched off here.
+
+The bound for 41, and the earlier bound of 6.94 for 42:
+
 | Program | Arithmetic | 42 at 6.94 | 41 at 6.90 |
 | --- | --- | --- | --- |
 | First, [`check43`](check43) (C++, adapted from Joost de Winter's code) | Integers, rounded outwards | 3,611 of 3,611, 26 CPU-hours | 37,526 of 37,526, 58 CPU-hours |
@@ -53,7 +65,15 @@ python3 -I results/check_tables.py       # every case is in the tables once, for
 python3 -I check43/cover43.py            # every unit square in side 7 contains a mark (exact)
 ```
 
-First program, on Linux with g++. Most cases close with 64 angle bins. The second build does those that do not:
+For 42 at side 6.95, on Linux with g++, after `pip install -r requirements.txt` for the second program:
+
+```sh
+g++ -O3 -march=native -std=c++20 -DBINS=128 -DSIDE=6950000 check43/look42.cc -o look42
+LOOK=20 python3 -I check43/run.py 42 ./look42 log42-6.95.txt 0 3611 8
+python3 scripts/finer_marks.py 6.95 --squares 42 --cases 0-3610 --bins 96 --tries 40 --jobs 8 --out second42-6.95.csv
+```
+
+For the other results, first program. Most cases close with 64 angle bins. The second build does those that do not:
 
 ```sh
 cd check43
