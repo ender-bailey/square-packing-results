@@ -9,7 +9,8 @@
 | `s(72) <= 8.999562863581` | 9, the plain grid | A packing with exact rational coordinates |
 
 **No case is solved.** Below the best known packings, a gap remains for 42 (6.95 to 7) and 41 (6.90 to about 6.92670).
-Nobody outside the project that made these results has reviewed them.
+Joost de Winter reported an exact check of the packing of 72 with a separate program
+([issue 1467](https://github.com/jlevy/squares/issues/1467)). Nobody outside the project has reviewed the bounds for 41 and 42.
 
 Credit: Ender Bailey using Claude Opus 5.6. The work they build on is listed at the end.
 
@@ -26,6 +27,18 @@ PYTHONPATH=src python3 -m verify n072/n072.cert.json
 The independent checker of the Squares Project,
 [`check_rational_witness_independent.py`](https://github.com/jlevy/squares/blob/main/packing/devtools/check_rational_witness_independent.py),
 also accepts it.
+
+**In Lean.** [`lean/N072.lean`](lean/N072.lean) proves that 72 unit squares fit in side 8.999562863581. The check runs in Lean's kernel and uses only its three standard
+axioms (no `native_decide`). The statement `Sq26.Packs` is [Michael Li's definition](https://github.com/MichaelLLi/packing-26-unit-squares) (MIT), and
+[`PackingCheck.lean`](lean/PackingCheck.lean) proves that a list of squares that passes the check is a packing. With [elan](https://github.com/leanprover/elan) installed:
+
+```sh
+cd lean && lake exe cache get && lake build
+```
+
+This downloads Mathlib. The last lines should list `propext`, `Classical.choice` and `Quot.sound`. The Lean file is written from the certificate by
+[`packing_to_lean.py`](lean/packing_to_lean.py), which needs no trust. A Lean checker for rational packings already existed in chelokot's
+[Square Packing Archive](https://github.com/chelokot/square-packing-archive) (Apache-2.0). No code was taken from it.
 
 ## 41 and 42 squares
 
@@ -98,7 +111,7 @@ Control: real packings must survive the search. With a checkout of jlevy/squares
 
 ### Not done
 
-- No review from outside, and no formal proof.
+- No review from outside, and no formal proof of these two bounds.
 - The second program rests on a rounding argument, not on exact arithmetic.
 - The compilers and the computers are trusted.
 
