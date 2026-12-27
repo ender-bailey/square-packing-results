@@ -107,6 +107,17 @@ squares, made its arms 9 squares wide instead of 8, lengthened them by whole str
 are quoted from that table. We have not checked those packings ourselves. For 1,130, 1,198, 1,341,
 1,416, 1,492 and 1,571 squares these give nothing below the grid. The Squares Project's table stops at 324 and Kaggle's at 1,000, so a claim made elsewhere could still have been missed.
 
+## General theorems in Lean
+
+[`lean-general`](lean-general/README.md) has theorems about squares near a full `k` by `k` grid, for every `k`, proved in Lean 4 with its three standard axioms. Three examples:
+
+- Let `m` be the least whole number with `k <= m^2 + m + 1`. Squares with small tilts save a length in proportion to the tilt exactly when at least `k + m` cells of the grid are empty.
+- With one more empty cell than `k`, tilts up to a small `e` can shorten the side by `k e^2/27`, and never by more than `8(k - 1) e^2` (for `k >= 4`).
+- If `k^2 - k` squares fit in side `k - d` with `d > 0`, at any tilts, then at least `5.8 (k - 1) d` of them are tilted.
+
+They solve no open case and give no record packing. Much of this builds on ideas of Joost de Winter, Hakan Karakuş and Evan Daniel. The page says for each group what was known before and what we did not find elsewhere.
+Nobody outside the project has reviewed the statements.
+
 ## 41 and 42 squares
 
 The argument is in [`PROOF.md`](src/marks/PROOF.md). In short: 45 marks are placed so that every unit square in the container
@@ -196,6 +207,7 @@ Control: real packings must survive the search. With a checkout of jlevy/squares
   [packing of 1,000 squares](https://github.com/JoostdeWinter/square-packing/tree/main/pinwheels_dec16) (MIT licence, copyright 2026 Joost de Winter; made with
   GPT-6.3 Astra). He credits the pinwheel design to Guilherme Dias da Fonseca and Samanyu-dev (109 squares, November 2026) and to Evan Daniel's pinwheels,
   and some of his starting positions to [Evan Daniel's atlas](https://evand.github.io/square-packing/frontier.html) (MIT licence).
+- **General theorems:** see the [credits there](lean-general/README.md).
 - **41 and 42:** the line search and the code that `check43` is adapted from are Joost de Winter's
   ([issue 1330](https://github.com/jlevy/squares/issues/1330)). The marks follow Wolfram Bentz, the unused marks and lines are wlo2's,
   and the overlap rule is Mira Cult's. Yubin Kim used 45 marks with three and four unused for 42 and 41 before us.
@@ -203,4 +215,4 @@ Control: real packings must survive the search. With a checkout of jlevy/squares
 The programs, the searches and this text were made by Claude Opus 5.6 (Anthropic) in a project of Ender Bailey.
 
 Licence: [MIT](LICENSE). Parts adapted from Joost de Winter's work: [MIT](LICENSE.de-Winter). Evan Daniel's notice: [MIT](LICENSE.Evan-Daniel).
-Parts of `lean-42` adapted from Michael Lingzhi Li's work: [MIT](LICENSE.Li).
+Parts of `lean-42` and `lean-general` adapted from Michael Lingzhi Li's work: [MIT](LICENSE.Li).
