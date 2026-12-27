@@ -23,7 +23,6 @@ Install [elan](https://github.com/leanprover/elan). The first build downloads Le
 
 ```sh
 cd lean-42
-curl -LO https://github.com/ender-bailey/square-packing-results/releases/download/lean-trees-42/trees-42.tar.xz
 sha256sum -c trees-42.sha256
 tar xf trees-42.tar.xz -C Cases/N42/Trees      # 362 files, 494 MB
 lake exe cache get
@@ -52,6 +51,7 @@ It is the same argument as in the two programs, written and checked separately. 
 | `MarksCheck/` | The checker, in whole numbers |
 | `Marks/` | The proof that it is correct, for any number of squares, side and marks (`Board.not_packs` in `General.lean`) |
 | `Cases/N42/` | The marks, the cases and the final theorems |
+| `trees-42.tar.xz` | The trees, one text file for each case file |
 | `gen/`, `boards/42.json` | The scripts that write the trees and the case files (numpy and numba) |
 
 ## Credit
