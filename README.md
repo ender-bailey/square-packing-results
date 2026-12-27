@@ -12,6 +12,8 @@
 | `s(1268) <= 35.991083145649` | 35.997614050819, [Hosono](https://github.com/wand125/square-packing/tree/main/problems/square-deficiency/small) | A packing with exact rational coordinates |
 | `s(1340) <= 36.992850807274` | 36.994603469812, [Hosono](https://github.com/wand125/square-packing/tree/main/problems/square-deficiency/small) | A packing with exact rational coordinates |
 | `s(1341) <= 36.993564481667` | 37, the plain grid | A packing with exact rational coordinates |
+| `s(1415) <= 37.994977308729` | 37.999452801816, [Hosono](https://github.com/wand125/square-packing/tree/main/problems/square-deficiency/small) | A packing with exact rational coordinates |
+| `s(1416) <= 37.995008217157` | 38, the plain grid | A packing with exact rational coordinates |
 
 **No case is solved.** Below the best known packings, a gap remains for 42 (6.95 to 7) and 41 (6.90 to about 6.92670).
 Joost de Winter reported an exact check of the packing of 72 with a separate program
@@ -45,7 +47,7 @@ This downloads Mathlib. The last lines should list `propext`, `Classical.choice`
 [`packing_to_lean.py`](lean/packing_to_lean.py), which needs no trust. A Lean checker for rational packings already existed in chelokot's
 [Square Packing Archive](https://github.com/chelokot/square-packing-archive) (Apache-2.0). No code was taken from it.
 
-## Five packings of 1,130 to 1,341 squares
+## Seven packings of 1,130 to 1,416 squares
 
 | Squares | Side | Before | Files |
 | ---: | ---: | ---: | --- |
@@ -54,12 +56,14 @@ This downloads Mathlib. The last lines should list `propext`, `Classical.choice`
 | 1,268 | 35.991083145649 | 35.997614050819 | [Certificate](n1268/n1268.cert.json), [picture](n1268/n1268.svg) |
 | 1,340 | 36.992850807274 | 36.994603469812 | [Certificate](n1340/n1340.cert.json), [picture](n1340/n1340.svg) |
 | 1,341 | 36.993564481667 | 37 | [Certificate](n1341/n1341.cert.json), [picture](n1341/n1341.svg) |
+| 1,415 | 37.994977308729 | 37.999452801816 | [Certificate](n1415/n1415.cert.json), [picture](n1415/n1415.svg) |
+| 1,416 | 37.995008217157 | 38 | [Certificate](n1416/n1416.cert.json), [picture](n1416/n1416.svg) |
 
-**Correction, 27 December 2026.** This page first gave the plain grid as the best known side for all five counts, and it listed 1,196 and 1,197 below as improved. Both were wrong. We had missed
+**Correction, 27 December 2026.** This page first gave the plain grid as the best known side for the first five counts, and it listed 1,196 and 1,197 below as improved. Both were wrong. We had missed
 packings that Hiroaki Hosono (wand125) published on 14 December 2026: 1,268 and 1,340 squares were already below the grid, and his 1,197 squares in side 34.995107519724
 are in a shorter side than ours.
 
-Leaving out squares or adding borders of upright squares along two walls gives shorter sides for 11 more counts. The old sides include borders around the packings
+Leaving out squares or adding borders of upright squares along two walls gives shorter sides for 15 more counts. The old sides include borders around the packings
 in all the sources below.
 
 | Squares | Before | Side | From |
@@ -72,12 +76,16 @@ in all the sources below.
 | 1,414 | 37.999453 | 37.993565 | 1,341 and a border |
 | 1,488 | 38.994603 | 38.992851 | 1,340 and two borders |
 | 1,489 | 38.996809 | 38.993565 | 1,341 and two borders |
+| 1,490 | 38.996809 | 38.994978 | 1,415 and a border |
+| 1,491 | 38.996809 | 38.995009 | 1,416 and a border |
+| 1,567 | 39.996809 | 39.994978 | 1,415 and two borders |
+| 1,568 | 39.996809 | 39.995009 | 1,416 and two borders |
 
-All five certificates pass the checker above and the independent one of the Squares Project. There is no Lean proof of them, and nobody outside the
+All seven certificates pass the checker above and the independent one of the Squares Project. There is no Lean proof of them, and nobody outside the
 project has checked them. They are upper bounds: shorter packings may exist.
 
 ```sh
-for n in 1130 1198 1268 1340 1341; do PYTHONPATH=src python3 -m verify n$n/n$n.cert.json; done
+for n in 1130 1198 1268 1340 1341 1415 1416; do PYTHONPATH=src python3 -m verify n$n/n$n.cert.json; done
 python3 -I scripts/witness.py n1130/n1130.cert.json      # writes n1130/n1130_witness.yaml, for the independent checker
 ```
 
@@ -87,8 +95,9 @@ squares, made its arms 9 squares wide instead of 8, lengthened them by whole str
 **What "before" means.** The best side we found on 26 and 27 December 2026 in these sources: the lists of [Couzo](https://github.com/franciscouzo/square-packing) (commit `712c6a6`) and
 [Polkovskyi](https://github.com/Mishapolk/square-packing-records) (`b637e6c`), the comparison in
 [de Winter's repository](https://github.com/JoostdeWinter/square-packing/tree/main/above1000/comparisons) (`d195a28`), and
-[Hosono's packings](https://github.com/wand125/square-packing/tree/main/problems/square-deficiency/small) (`e2c24ca`), which hold one count for each side from 15 to 1,000. For 1,130, 1,198 and
-1,341 squares these give nothing below the grid. The Squares Project's table stops at 324 and Kaggle's at 1,000, so a claim made elsewhere could still have been missed.
+[Hosono's packings](https://github.com/wand125/square-packing/tree/main/problems/square-deficiency/small) (`e2c24ca`), which hold one count for each side from 15 to 1,000. Hosono's sides
+are quoted from that table. We have not checked those packings ourselves. For 1,130, 1,198, 1,341
+and 1,416 squares these give nothing below the grid. The Squares Project's table stops at 324 and Kaggle's at 1,000, so a claim made elsewhere could still have been missed.
 
 ## 41 and 42 squares
 
@@ -170,7 +179,7 @@ Control: real packings must survive the search. With a checkout of jlevy/squares
 - **72:** made by shrinking the packing of 90 squares by [Joost de Winter](https://github.com/JoostdeWinter/square-packing/tree/main/n90)
   (MIT licence, copyright 2026 Joost de Winter). That packing improves one by jazivxt (T-303), which was built from a crop of
   de Winter's packing of 157.
-- **1,130 to 1,341:** the design is Joost de Winter's. All five were made from his
+- **1,130 to 1,416:** the design is Joost de Winter's. All seven were made from his
   [packing of 1,000 squares](https://github.com/JoostdeWinter/square-packing/tree/main/pinwheels_dec16) (MIT licence, copyright 2026 Joost de Winter; made with
   GPT-6.3 Astra). He credits the pinwheel design to Guilherme Dias da Fonseca and Samanyu-dev (109 squares, November 2026) and to Evan Daniel's pinwheels,
   and some of his starting positions to [Evan Daniel's atlas](https://evand.github.io/square-packing/frontier.html) (MIT licence).
