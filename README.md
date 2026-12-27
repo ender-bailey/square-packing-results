@@ -45,7 +45,8 @@ cd lean && lake exe cache get && lake build
 
 This downloads Mathlib. The last lines should list `propext`, `Classical.choice` and `Quot.sound`. The Lean file is written from the certificate by
 [`packing_to_lean.py`](lean/packing_to_lean.py), which needs no trust. A Lean checker for rational packings already existed in chelokot's
-[Square Packing Archive](https://github.com/chelokot/square-packing-archive) (Apache-2.0). No code was taken from it.
+[Square Packing Archive](https://github.com/chelokot/square-packing-archive) (Apache-2.0), and Evan Daniel's
+[repository](https://github.com/evand/square-packing) has had Lean checkers for packings since October 2026. No code was taken from either.
 
 ## Seven packings of 1,130 to 1,416 squares
 
