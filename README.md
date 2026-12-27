@@ -1,4 +1,4 @@
-# Three square packing results
+# Square packing results
 
 `s(n)` is the side of the smallest square that holds `n` unit squares without overlap, rotation allowed.
 
@@ -7,6 +7,8 @@
 | `s(42) >= 6.95` | 6.90, [Yubin Kim](https://github.com/jlevy/squares/issues/1373) | Computer search over 3,611 cases, by two programs |
 | `s(41) >= 6.90` | 6.85, [Yubin Kim](https://github.com/jlevy/squares/issues/1373) | Computer search over 37,526 cases, by two programs |
 | `s(72) <= 8.999562863581` | 9, the plain grid | A packing with exact rational coordinates |
+| `s(1130) <= 33.996683579201` | 34, the plain grid | A packing with exact rational coordinates |
+| `s(1198) <= 34.998677588677` | 35, the plain grid | A packing with exact rational coordinates |
 
 **No case is solved.** Below the best known packings, a gap remains for 42 (6.95 to 7) and 41 (6.90 to about 6.92670).
 Joost de Winter reported an exact check of the packing of 72 with a separate program
@@ -39,6 +41,32 @@ cd lean && lake exe cache get && lake build
 This downloads Mathlib. The last lines should list `propext`, `Classical.choice` and `Quot.sound`. The Lean file is written from the certificate by
 [`packing_to_lean.py`](lean/packing_to_lean.py), which needs no trust. A Lean checker for rational packings already existed in chelokot's
 [Square Packing Archive](https://github.com/chelokot/square-packing-archive) (Apache-2.0). No code was taken from it.
+
+## 1,130 and 1,198 squares
+
+| Squares | Side | Before | How |
+| ---: | ---: | ---: | --- |
+| 1,129 | 33.996683579201 | 34 | One square left out of 1,130 |
+| 1,130 | 33.996683579201 | 34 | [Certificate](n1130/n1130.cert.json), [picture](n1130/n1130.svg) |
+| 1,197 | 34.996683579201 | 35 | 1,130 with 67 upright squares along two walls |
+| 1,198 | 34.998677588677 | 35 | [Certificate](n1198/n1198.cert.json), [picture](n1198/n1198.svg) |
+
+Both certificates pass the checker above and the independent one of the Squares Project. There is no Lean proof of them, and nobody outside the
+project has checked them. They are upper bounds: shorter packings may exist.
+
+```sh
+PYTHONPATH=src python3 -m verify n1130/n1130.cert.json
+PYTHONPATH=src python3 -m verify n1198/n1198.cert.json
+python3 -I scripts/witness.py n1130/n1130.cert.json      # writes n1130/n1130_witness.yaml, for the independent checker
+```
+
+**How they were made.** A pinwheel has a tilted core and four arms that run to the walls between upright squares. We took Joost de Winter's pinwheel of 1,000
+squares, made its arms 9 squares wide instead of 8, lengthened them by whole strips, and then searched for less overlap in a box slightly smaller than the grid's.
+
+**What "before" means.** On 26 December 2026 the plain grid was the best entry for these counts in the lists of
+[Couzo](https://github.com/franciscouzo/square-packing) (commit `712c6a6`) and [Polkovskyi](https://github.com/Mishapolk/square-packing-records) (`b637e6c`) and in the
+comparison in [de Winter's repository](https://github.com/JoostdeWinter/square-packing/tree/main/above1000/comparisons) (`d195a28`). Adding upright borders to known smaller packings gives at
+most 1,128 squares below side 34. The Squares Project's table stops at 324 and Kaggle's at 1,000, so a claim made elsewhere could have been missed.
 
 ## 41 and 42 squares
 
@@ -120,10 +148,14 @@ Control: real packings must survive the search. With a checkout of jlevy/squares
 - **72:** made by shrinking the packing of 90 squares by [Joost de Winter](https://github.com/JoostdeWinter/square-packing/tree/main/n90)
   (MIT licence, copyright 2026 Joost de Winter). That packing improves one by jazivxt (T-303), which was built from a crop of
   de Winter's packing of 157.
+- **1,130 and 1,198:** the design is Joost de Winter's. Both were made from his
+  [packing of 1,000 squares](https://github.com/JoostdeWinter/square-packing/tree/main/pinwheels_dec16) (MIT licence, copyright 2026 Joost de Winter; made with
+  GPT-6.3 Astra). He credits the pinwheel design to Guilherme Dias da Fonseca and Samanyu-dev (109 squares, November 2026) and to Evan Daniel's pinwheels,
+  and some of his starting positions to [Evan Daniel's atlas](https://evand.github.io/square-packing/frontier.html) (MIT licence).
 - **41 and 42:** the line search and the code that `check43` is adapted from are Joost de Winter's
   ([issue 1330](https://github.com/jlevy/squares/issues/1330)). The marks follow Wolfram Bentz, the unused marks and lines are wlo2's,
   and the overlap rule is Mira Cult's. Yubin Kim used 45 marks with three and four unused for 42 and 41 before us.
 
 The programs, the searches and this text were made by Claude Opus 5.6 (Anthropic) in a project of Ender Bailey.
 
-Licence: [MIT](LICENSE). Parts adapted from Joost de Winter's work: [MIT](LICENSE.de-Winter).
+Licence: [MIT](LICENSE). Parts adapted from Joost de Winter's work: [MIT](LICENSE.de-Winter). Evan Daniel's notice: [MIT](LICENSE.Evan-Daniel).
