@@ -1,0 +1,29 @@
+name = "marks"
+version = "0.1.0"
+defaultTargets = ["Marks"]
+
+[leanOptions]
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "sq26_lean"
+git = "https://github.com/MichaelLLi/packing-26-unit-squares"
+rev = "eb9815785e40585624ef3a09f673246af86a99d4"
+subDir = "lean"
+
+[[lean_lib]]
+name = "MarksCheck"
+precompileModules = true
+
+[[lean_lib]]
+name = "Marks"
+globs = ["Marks.+"]
+
+[[lean_lib]]
+name = "Cases"
+globs = ["Cases.+"]
+
+[[lean_exe]]
+name = "marks"
+root = "Main"

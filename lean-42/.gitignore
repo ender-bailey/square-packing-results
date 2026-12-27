@@ -1,0 +1,4 @@
+.lake/
+build/
+Cases/*/Trees/*.txt
+__pycache__/

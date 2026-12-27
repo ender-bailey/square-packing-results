@@ -5,6 +5,7 @@
 | Result | Before (26 December 2026) | What it is |
 | --- | --- | --- |
 | `s(42) >= 6.95` | 6.90, [Yubin Kim](https://github.com/jlevy/squares/issues/1373) | Computer search over 3,611 cases, by two programs |
+| `s(42) > 6.94`, in Lean 4 | Weaker than the line above | A [formal proof](lean-42/README.md), which also trusts Lean's compiler |
 | `s(41) >= 6.90` | 6.85, [Yubin Kim](https://github.com/jlevy/squares/issues/1373) | Computer search over 37,526 cases, by two programs |
 | `s(72) <= 8.999562863581` | 9, the plain grid | A packing with exact rational coordinates |
 | `s(1130) <= 33.996683579201` | 34, the plain grid | A packing with exact rational coordinates |
@@ -137,6 +138,11 @@ to check a case, run it again.
 not overlap, and seven separate squares cannot each cut a length of 1 from one line shorter than 7). An error in that argument would
 affect both. The author of the second program had read the first.
 
+### In Lean, for 42 at side 6.94
+
+[`lean-42`](lean-42/README.md) proves that 42 unit squares do not fit in side 6.94. It uses the same argument with its own checker, whose correctness is proved in Lean. All 3,611 cases are accepted.
+The computations use `native_decide`, so Lean's compiler is trusted as well as its kernel. The bound of 6.95 is not proved in Lean.
+
 ### Check it
 
 ```sh
@@ -177,7 +183,7 @@ Control: real packings must survive the search. With a checkout of jlevy/squares
 
 ### Not done
 
-- No review from outside, and no formal proof of these two bounds.
+- No review from outside. No formal proof of 6.95 for 42 or of 6.90 for 41.
 - The second program rests on a rounding argument, not on exact arithmetic.
 - The compilers and the computers are trusted.
 
@@ -197,3 +203,4 @@ Control: real packings must survive the search. With a checkout of jlevy/squares
 The programs, the searches and this text were made by Claude Opus 5.6 (Anthropic) in a project of Ender Bailey.
 
 Licence: [MIT](LICENSE). Parts adapted from Joost de Winter's work: [MIT](LICENSE.de-Winter). Evan Daniel's notice: [MIT](LICENSE.Evan-Daniel).
+Parts of `lean-42` adapted from Michael Lingzhi Li's work: [MIT](LICENSE.Li).
